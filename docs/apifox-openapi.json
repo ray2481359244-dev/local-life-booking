@@ -1,0 +1,60 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "本地生活服务预约与商家管理系统 API",
+    "version": "1.0.0"
+  },
+  "servers": [{ "url": "http://localhost:4000/api" }],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "summary": "商家登录",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password"],
+                "properties": {
+                  "username": { "type": "string", "example": "admin" },
+                  "password": { "type": "string", "example": "123456" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "登录成功" } }
+      }
+    },
+    "/stats": { "get": { "summary": "经营看板统计", "responses": { "200": { "description": "统计数据" } } } },
+    "/services": {
+      "get": { "summary": "服务项目列表", "responses": { "200": { "description": "服务列表" } } },
+      "post": { "summary": "新增服务项目", "responses": { "201": { "description": "创建成功" } } }
+    },
+    "/services/{id}": {
+      "put": {
+        "summary": "编辑服务项目",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "更新成功" } }
+      }
+    },
+    "/bookings": {
+      "get": { "summary": "预约订单列表", "responses": { "200": { "description": "订单列表" } } },
+      "post": { "summary": "用户提交预约", "responses": { "201": { "description": "预约成功" } } }
+    },
+    "/bookings/{id}/status": {
+      "patch": {
+        "summary": "更新订单状态",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "状态更新成功" } }
+      }
+    },
+    "/customers": { "get": { "summary": "客户列表", "responses": { "200": { "description": "客户列表" } } } },
+    "/staff": { "get": { "summary": "员工列表", "responses": { "200": { "description": "员工列表" } } } },
+    "/settings": {
+      "get": { "summary": "门店设置", "responses": { "200": { "description": "设置详情" } } },
+      "put": { "summary": "更新门店设置", "responses": { "200": { "description": "保存成功" } } }
+    }
+  }
+}
