@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import AdminLayout from '../layouts/AdminLayout.vue'
 import DashboardView from '../views/admin/DashboardView.vue'
@@ -11,7 +11,10 @@ import LoginView from '../views/auth/LoginView.vue'
 import MobilePortalView from '../views/mobile/MobilePortalView.vue'
 
 const router = createRouter({
-  history: createWebHistory(),
+  history:
+    import.meta.env.VITE_USE_MOCK === 'true'
+      ? createWebHashHistory(import.meta.env.BASE_URL)
+      : createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', redirect: '/admin/dashboard' },
     { path: '/login', component: LoginView },
