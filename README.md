@@ -12,6 +12,14 @@
 
 ## 启动
 
+线上演示地址：
+
+```txt
+https://ray2481359244-dev.github.io/local-life-booking/
+```
+
+GitHub Pages 版本使用前端演示数据，适合简历和作品案例展示；本地开发版本仍然包含 Express API。
+
 推荐在 VS Code 里打开本目录，然后运行：
 
 ```bash
